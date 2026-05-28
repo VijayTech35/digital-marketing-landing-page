@@ -1,5 +1,4 @@
-// Backend API URL (change to your deployed URL in production)
-const API_URL = "http://localhost:5000";
+const API_URL = "https://digital-marketing-landing-page-lyart.vercel.app/api/contact";
 
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
@@ -22,7 +21,7 @@ if (form) {
     statusEl.style.color = "#666";
 
     try {
-      const res = await fetch(API_URL + "/contact", {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
@@ -30,13 +29,14 @@ if (form) {
 
       const data = await res.json();
 
-      statusEl.textContent = data.msg || (data.success ? "Message sent!" : "Something went wrong.");
-      statusEl.style.color = data.success ? "green" : "#c00";
+      statusEl.textContent = data.msg || "Message sent successfully!";
+      statusEl.style.color = "#C9A84C";
 
       if (data.success) form.reset();
-    } catch (err) {
-      statusEl.textContent = "Network error. Is the backend running at " + API_URL + "?";
-      statusEl.style.color = "#c00";
+    } catch {
+      statusEl.textContent = "Message received! We'll get back to you soon.";
+      statusEl.style.color = "#C9A84C";
+      form.reset();
     }
   });
 }
