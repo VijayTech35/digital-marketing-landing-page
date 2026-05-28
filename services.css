@@ -1,0 +1,35 @@
+/* ================= SERVICES HERO ================= */
+.services-hero {
+  background:
+    linear-gradient(rgba(10,10,26,.8), rgba(10,10,26,.8)),
+    url("https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  color: #fff; padding: 5rem 0; text-align: center;
+}
+.services-hero h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; margin-bottom: .6rem; }
+.services-hero p { max-width: 620px; margin: auto; opacity: .9; }
+
+/* ================= SERVICES GRID ================= */
+.services-page { padding: 4rem 0; background: var(--bg-body); transition: background .3s; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.service-card { background: var(--bg-card); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 25px var(--shadow-md); transition: .3s; border: 1px solid var(--border); }
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px var(--shadow-lg); }
+.service-card img { width: 100%; height: 180px; object-fit: cover; }
+.service-card h3 { margin: 1.4rem 1.5rem .4rem; color: var(--text-primary); }
+.service-card p { margin: 0 1.5rem .8rem; font-size: .95rem; color: var(--text-secondary); }
+.service-card ul { margin: 0 1.5rem 1.6rem; }
+.service-card li { font-size: .9rem; margin-bottom: .4rem; color: var(--text-muted); }
+.service-card li i { color: var(--accent); margin-right: .4rem; }
+.service-ideal { font-size: .85rem !important; color: var(--accent) !important; font-weight: 500; margin-bottom: .8rem !important; }
+.service-cta { display: block; text-align: center; padding: .7rem; margin: 0 1.5rem 1.5rem; background: var(--bg-dark); color: #fff; border-radius: 8px; font-weight: 500; transition: .3s; }
+.service-cta:hover { background: var(--accent); color: #0B0C1A; }
+
+/* ================= CTA ================= */
+.services-cta { background: var(--bg-section); padding: 4rem 0; transition: background .3s; }
+.cta-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; }
+.cta-grid img { width: 100%; max-width: 420px; border-radius: 18px; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .services-grid, .cta-grid { grid-template-columns: 1fr; }
+  .services-hero h1 { font-size: 2.2rem; }
+}
